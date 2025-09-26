@@ -1,40 +1,34 @@
-# Welcome to your Lovable project
+# Project README
 
-## Project info
+## How to run this project locally
 
-**URL**: https://lovable.dev/projects/36eec997-cb4c-4986-a5af-b4f4e794d64f
+Follow these steps to get the project running on your local machine:
 
-## How can I edit this code?
+```sh
+# Step 1: Clone the repository
+git clone https://github.com/Deepaksaini73/sih2025.git
 
-There are several ways of editing your application.
+# Step 2: Navigate to the project directory
+cd sih2025
 
-**Use Lovable**
+# Step 3: Install the necessary dependencies
+npm install --force
 
-Simply visit the [Lovable Project](https://lovable.dev/projects/36eec997-cb4c-4986-a5af-b4f4e794d64f) and start prompting.
+# Step 4: Start the development server with auto-reloading and an instant preview
+npm run dev
+```
 
-Changes made via Lovable will be committed automatically to this repo.
+Then go to http://localhost:8081/
 
-**Use your preferred IDE**
-
-If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
+## Prerequisites
 
 The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
 
-Follow these steps:
+## Development Options
 
-```sh
-# Step 1: Clone the repository using the project's Git URL.
-git clone <YOUR_GIT_URL>
+**Use your preferred IDE**
 
-# Step 2: Navigate to the project directory.
-cd <YOUR_PROJECT_NAME>
-
-# Step 3: Install the necessary dependencies.
-npm i
-
-# Step 4: Start the development server with auto-reloading and an instant preview.
-npm run dev
-```
+Clone this repo and push changes to collaborate with your team.
 
 **Edit a file directly in GitHub**
 
@@ -50,7 +44,7 @@ npm run dev
 - Click on "New codespace" to launch a new Codespace environment.
 - Edit files directly within the Codespace and commit and push your changes once you're done.
 
-## What technologies are used for this project?
+## Technologies Used
 
 This project is built with:
 
@@ -60,14 +54,17 @@ This project is built with:
 - shadcn-ui
 - Tailwind CSS
 
-## How can I deploy this project?
+## Deployment
 
-Simply open [Lovable](https://lovable.dev/projects/36eec997-cb4c-4986-a5af-b4f4e794d64f) and click on Share -> Publish.
+You can deploy this project using various platforms:
 
-## Can I connect a custom domain to my Lovable project?
+- Vercel
+- Netlify
+- GitHub Pages
+- Heroku
+- Or any other static hosting service
 
-Yes, you can!
-
-To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
-
-Read more here: [Setting up a custom domain](https://docs.lovable.dev/features/custom-domain#custom-domain)
+Build the project for production using:
+```sh
+npm run build
+```

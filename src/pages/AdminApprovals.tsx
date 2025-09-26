@@ -138,126 +138,131 @@ const AdminApprovals = () => {
               </TabsList>
               
               <TabsContent value="jobs" className="space-y-4">
-                {pendingJobs.map((job) => (
-                  <div key={job.id} className="border rounded-lg p-6 hover:shadow-md transition-shadow">
-                    <div className="flex justify-between items-start">
-                      <div className="flex-1">
-                        <div className="flex items-center gap-3 mb-2">
-                          <Briefcase className="h-5 w-5 text-primary" />
-                          <h3 className="text-lg font-semibold">{job.title}</h3>
-                          <Badge variant="outline">{job.type}</Badge>
-                        </div>
-                        
-                        <div className="text-sm text-muted-foreground mb-3">
-                          <p><span className="font-medium">Company:</span> {job.company}</p>
-                          <p><span className="font-medium">Location:</span> {job.location}</p>
-                          <p><span className="font-medium">Stipend:</span> {job.stipend}</p>
-                          <p><span className="font-medium">Posted:</span> {job.postedDate}</p>
-                        </div>
+  {pendingJobs.map((job) => (
+    <div 
+      key={job.id} 
+      className="border rounded-xl p-6 hover:shadow-lg transition-all bg-white"
+    >
+      <div className="flex justify-between items-start">
+        <div className="flex-1">
+          <div className="flex items-center gap-3 mb-2">
+            <Briefcase className="h-5 w-5 text-primary" />
+            <h3 className="text-lg font-semibold text-gray-900">{job.title}</h3>
+            <Badge variant="outline">{job.type}</Badge>
+          </div>
+          
+          <div className="text-sm text-muted-foreground mb-3 space-y-1">
+            <p><span className="font-medium">Company:</span> {job.company}</p>
+            <p><span className="font-medium">Location:</span> {job.location}</p>
+            <p><span className="font-medium">Stipend:</span> {job.stipend}</p>
+            <p><span className="font-medium">Posted:</span> {job.postedDate}</p>
+          </div>
 
-                        <p className="text-sm text-muted-foreground line-clamp-2">
-                          {job.description}
-                        </p>
-                      </div>
+          <p className="text-sm text-muted-foreground line-clamp-2">{job.description}</p>
+        </div>
 
-                      <div className="flex items-center gap-2 ml-4">
-                        <Button variant="outline" size="sm" onClick={() => handleView(job)}>
-                          <Eye className="h-4 w-4 mr-1" />
-                          View
-                        </Button>
-                        <Button 
-                          variant="outline" 
-                          size="sm"
-                          onClick={() => handleApprove(job.id, "Job")}
-                          className="text-green-600 hover:text-green-700"
-                        >
-                          <CheckCircle className="h-4 w-4 mr-1" />
-                          Approve
-                        </Button>
-                        <Button 
-                          variant="outline" 
-                          size="sm"
-                          onClick={() => handleReject(job.id, "Job")}
-                          className="text-red-600 hover:text-red-700"
-                        >
-                          <XCircle className="h-4 w-4 mr-1" />
-                          Reject
-                        </Button>
-                      </div>
-                    </div>
-                  </div>
-                ))}
-              </TabsContent>
+        <div className="flex items-center gap-2 ml-4 flex-shrink-0">
+          <Button variant="outline" size="sm" onClick={() => handleView(job)}>
+            <Eye className="h-4 w-4 mr-1" />
+            View
+          </Button>
+          <Button 
+            variant="outline" 
+            size="sm"
+            onClick={() => handleApprove(job.id, "Job")}
+            className="text-green-600 hover:text-green-700"
+          >
+            <CheckCircle className="h-4 w-4 mr-1" />
+            Approve
+          </Button>
+          <Button 
+            variant="outline" 
+            size="sm"
+            onClick={() => handleReject(job.id, "Job")}
+            className="text-red-600 hover:text-red-700"
+          >
+            <XCircle className="h-4 w-4 mr-1" />
+            Reject
+          </Button>
+        </div>
+      </div>
+    </div>
+  ))}
+</TabsContent>
 
-              <TabsContent value="users" className="space-y-4">
-                {pendingUsers.map((user) => (
-                  <div key={user.id} className="border rounded-lg p-6 hover:shadow-md transition-shadow">
-                    <div className="flex justify-between items-start">
-                      <div className="flex items-start gap-4 flex-1">
-                        <div className="w-12 h-12 bg-primary rounded-full flex items-center justify-center text-primary-foreground font-semibold">
-                          {user.name.split(' ').map(n => n[0]).join('')}
-                        </div>
-                        
-                        <div className="flex-1">
-                          <div className="flex items-center gap-3 mb-2">
-                            <h3 className="text-lg font-semibold">{user.name}</h3>
-                            <Badge variant="outline">{user.role}</Badge>
-                          </div>
-                          
-                          <div className="text-sm text-muted-foreground mb-2">
-                            <p><span className="font-medium">Email:</span> {user.email}</p>
-                            <p><span className="font-medium">Registered:</span> {user.registrationDate}</p>
-                            {user.role === "Student" && (
-                              <>
-                                <p><span className="font-medium">Branch:</span> {user.branch}</p>
-                                <p><span className="font-medium">Semester:</span> {user.semester}</p>
-                                <p><span className="font-medium">GPA:</span> {user.gpa}</p>
-                              </>
-                            )}
-                            {user.role === "Company" && (
-                              <>
-                                <p><span className="font-medium">Industry:</span> {user.industry}</p>
-                                <p><span className="font-medium">Employees:</span> {user.employees}</p>
-                              </>
-                            )}
-                            {user.role === "Faculty" && (
-                              <>
-                                <p><span className="font-medium">Department:</span> {user.department}</p>
-                                <p><span className="font-medium">Position:</span> {user.position}</p>
-                              </>
-                            )}
-                          </div>
-                        </div>
-                      </div>
+<TabsContent value="users" className="space-y-4">
+  {pendingUsers.map((user) => (
+    <div 
+      key={user.id} 
+      className="border rounded-xl p-6 hover:shadow-lg transition-all bg-white"
+    >
+      <div className="flex justify-between items-start">
+        <div className="flex items-start gap-4 flex-1">
+          <div className="w-12 h-12 bg-primary rounded-full flex items-center justify-center text-primary-foreground font-semibold">
+            {user.name.split(' ').map(n => n[0]).join('')}
+          </div>
+          
+          <div className="flex-1">
+            <div className="flex items-center gap-3 mb-2">
+              <h3 className="text-lg font-semibold text-gray-900">{user.name}</h3>
+              <Badge variant="outline">{user.role}</Badge>
+            </div>
+            
+            <div className="text-sm text-muted-foreground space-y-1">
+              <p><span className="font-medium">Email:</span> {user.email}</p>
+              <p><span className="font-medium">Registered:</span> {user.registrationDate}</p>
+              {user.role === "Student" && (
+                <>
+                  <p><span className="font-medium">Branch:</span> {user.branch}</p>
+                  <p><span className="font-medium">Semester:</span> {user.semester}</p>
+                  <p><span className="font-medium">GPA:</span> {user.gpa}</p>
+                </>
+              )}
+              {user.role === "Company" && (
+                <>
+                  <p><span className="font-medium">Industry:</span> {user.industry}</p>
+                  <p><span className="font-medium">Employees:</span> {user.employees}</p>
+                </>
+              )}
+              {user.role === "Faculty" && (
+                <>
+                  <p><span className="font-medium">Department:</span> {user.department}</p>
+                  <p><span className="font-medium">Position:</span> {user.position}</p>
+                </>
+              )}
+            </div>
+          </div>
+        </div>
 
-                      <div className="flex items-center gap-2 ml-4">
-                        <Button variant="outline" size="sm" onClick={() => handleView(user)}>
-                          <Eye className="h-4 w-4 mr-1" />
-                          View
-                        </Button>
-                        <Button 
-                          variant="outline" 
-                          size="sm"
-                          onClick={() => handleApprove(user.id, "User")}
-                          className="text-green-600 hover:text-green-700"
-                        >
-                          <CheckCircle className="h-4 w-4 mr-1" />
-                          Approve
-                        </Button>
-                        <Button 
-                          variant="outline" 
-                          size="sm"
-                          onClick={() => handleReject(user.id, "User")}
-                          className="text-red-600 hover:text-red-700"
-                        >
-                          <XCircle className="h-4 w-4 mr-1" />
-                          Reject
-                        </Button>
-                      </div>
-                    </div>
-                  </div>
-                ))}
-              </TabsContent>
+        <div className="flex items-center gap-2 ml-4 flex-shrink-0">
+          <Button variant="outline" size="sm" onClick={() => handleView(user)}>
+            <Eye className="h-4 w-4 mr-1" />
+            View
+          </Button>
+          <Button 
+            variant="outline" 
+            size="sm"
+            onClick={() => handleApprove(user.id, "User")}
+            className="text-green-600 hover:text-green-700"
+          >
+            <CheckCircle className="h-4 w-4 mr-1" />
+            Approve
+          </Button>
+          <Button 
+            variant="outline" 
+            size="sm"
+            onClick={() => handleReject(user.id, "User")}
+            className="text-red-600 hover:text-red-700"
+          >
+            <XCircle className="h-4 w-4 mr-1" />
+            Reject
+          </Button>
+        </div>
+      </div>
+    </div>
+  ))}
+</TabsContent>
+
             </Tabs>
           </CardContent>
         </Card>

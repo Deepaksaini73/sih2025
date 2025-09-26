@@ -123,171 +123,172 @@ const AdminStudents = () => {
   };
 
   return (
-    <div className="min-h-screen bg-background">
-      <Navbar userRole="admin" userName={userName} />
-      
-      <div className="container mx-auto px-4 py-8">
-        <div className="flex items-center justify-between mb-6">
-          <Button variant="ghost" onClick={() => navigate("/admin/dashboard")}>
-            <ArrowLeft className="h-4 w-4 mr-2" />
-            Back to Dashboard
-          </Button>
-          <Button onClick={exportStudentData}>
-            <Download className="h-4 w-4 mr-2" />
-            Export Data
-          </Button>
-        </div>
+    <div className="min-h-screen bg-gray-50">
+  <Navbar userRole="admin" userName={userName} />
 
-        <Card>
-          <CardHeader>
-            <div className="flex justify-between items-center">
-              <CardTitle>All Students ({filteredStudents.length})</CardTitle>
-              <div className="flex gap-4">
-                <div className="relative">
-                  <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-muted-foreground h-4 w-4" />
-                  <Input
-                    placeholder="Search students..."
-                    value={searchTerm}
-                    onChange={(e) => setSearchTerm(e.target.value)}
-                    className="pl-10 w-64"
-                  />
-                </div>
-                <Select value={filterBranch} onValueChange={setFilterBranch}>
-                  <SelectTrigger className="w-48">
-                    <SelectValue placeholder="Filter by branch" />
-                  </SelectTrigger>
-                  <SelectContent>
-                    <SelectItem value="all">All Branches</SelectItem>
-                    {branches.map(branch => (
-                      <SelectItem key={branch} value={branch}>{branch}</SelectItem>
-                    ))}
-                  </SelectContent>
-                </Select>
-              </div>
-            </div>
-          </CardHeader>
-          <CardContent>
-            <div className="space-y-4">
-              {filteredStudents.map((student) => (
-                <div key={student.id} className="border rounded-lg p-6 hover:shadow-md transition-shadow">
-                  <div className="flex justify-between items-start">
-                    <div className="flex items-start gap-4 flex-1">
-                      <div className="w-12 h-12 bg-primary rounded-full flex items-center justify-center text-primary-foreground font-semibold">
-                        {student.name.split(' ').map(n => n[0]).join('')}
-                      </div>
-                      
-                      <div className="flex-1">
-                        <div className="flex items-center gap-3 mb-2">
-                          <h3 className="text-lg font-semibold">{student.name}</h3>
-                          <Badge className={getStatusColor(student.status, student.placed)}>
-                            {student.placed ? "Placed" : student.status}
-                          </Badge>
-                        </div>
-                        
-                        <div className="grid grid-cols-2 md:grid-cols-4 gap-2 text-sm text-muted-foreground mb-3">
-                          <div><span className="font-medium">Roll No:</span> {student.rollNo}</div>
-                          <div><span className="font-medium">Branch:</span> {student.branch}</div>
-                          <div><span className="font-medium">Semester:</span> {student.semester}</div>
-                          <div><span className="font-medium">GPA:</span> {student.gpa}</div>
-                        </div>
-
-                        <div className="flex items-center gap-4 text-sm text-muted-foreground">
-                          <span>Applications: {student.applications}</span>
-                          <span>•</span>
-                          <span>{student.email}</span>
-                        </div>
-
-                        <div className="flex flex-wrap gap-1 mt-2">
-                          {student.skills.slice(0, 3).map((skill, index) => (
-                            <Badge key={index} variant="outline" className="text-xs">
-                              {skill}
-                            </Badge>
-                          ))}
-                          {student.skills.length > 3 && (
-                            <Badge variant="outline" className="text-xs">
-                              +{student.skills.length - 3} more
-                            </Badge>
-                          )}
-                        </div>
-                      </div>
-                    </div>
-
-                    <div className="flex items-center gap-2 ml-4">
-                      <Button variant="outline" size="sm" onClick={() => handleViewStudent(student)}>
-                        <Eye className="h-4 w-4 mr-1" />
-                        View
-                      </Button>
-                      <Button variant="outline" size="sm" onClick={() => window.open(`mailto:${student.email}`)}>
-                        <Mail className="h-4 w-4 mr-1" />
-                        Email
-                      </Button>
-                    </div>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </CardContent>
-        </Card>
-
-        {/* View Student Modal */}
-        <Dialog open={viewModalOpen} onOpenChange={setViewModalOpen}>
-          <DialogContent className="max-w-2xl">
-            <DialogHeader>
-              <DialogTitle>Student Details</DialogTitle>
-            </DialogHeader>
-            {selectedStudent && (
-              <div className="space-y-6">
-                <div className="flex items-center gap-4">
-                  <div className="w-16 h-16 bg-primary rounded-full flex items-center justify-center text-primary-foreground text-xl font-semibold">
-                    {selectedStudent.name.split(' ').map((n: string) => n[0]).join('')}
-                  </div>
-                  <div>
-                    <h3 className="text-xl font-semibold">{selectedStudent.name}</h3>
-                    <p className="text-muted-foreground">{selectedStudent.email}</p>
-                    <Badge className={getStatusColor(selectedStudent.status, selectedStudent.placed)}>
-                      {selectedStudent.placed ? "Placed" : selectedStudent.status}
-                    </Badge>
-                  </div>
-                </div>
-
-                <div className="grid grid-cols-2 gap-4 text-sm">
-                  <div><span className="font-medium">Roll Number:</span> {selectedStudent.rollNo}</div>
-                  <div><span className="font-medium">Branch:</span> {selectedStudent.branch}</div>
-                  <div><span className="font-medium">Semester:</span> {selectedStudent.semester}</div>
-                  <div><span className="font-medium">GPA:</span> {selectedStudent.gpa}</div>
-                  <div><span className="font-medium">Phone:</span> {selectedStudent.phone}</div>
-                  <div><span className="font-medium">Applications:</span> {selectedStudent.applications}</div>
-                </div>
-
-                <div>
-                  <h4 className="font-medium mb-2">Address</h4>
-                  <p className="text-sm text-muted-foreground">{selectedStudent.address}</p>
-                </div>
-
-                <div>
-                  <h4 className="font-medium mb-2">Skills</h4>
-                  <div className="flex flex-wrap gap-2">
-                    {selectedStudent.skills.map((skill: string, index: number) => (
-                      <Badge key={index} variant="outline">{skill}</Badge>
-                    ))}
-                  </div>
-                </div>
-
-                <div className="flex justify-end gap-2 pt-4 border-t">
-                  <Button variant="outline" onClick={() => window.open(`mailto:${selectedStudent.email}`)}>
-                    <Mail className="h-4 w-4 mr-2" />
-                    Send Email
-                  </Button>
-                  <Button onClick={() => console.log("View applications for", selectedStudent.id)}>
-                    View Applications
-                  </Button>
-                </div>
-              </div>
-            )}
-          </DialogContent>
-        </Dialog>
-      </div>
+  <div className="container mx-auto px-4 py-10">
+    {/* Header */}
+    <div className="flex flex-col md:flex-row justify-between items-start md:items-center mb-8 gap-4">
+      <Button variant="ghost" onClick={() => navigate("/admin/dashboard")}>
+        <ArrowLeft className="h-5 w-5 mr-2" />
+        Back to Dashboard
+      </Button>
+      <Button onClick={exportStudentData} className="flex items-center">
+        <Download className="h-5 w-5 mr-2" />
+        Export All Students
+      </Button>
     </div>
+
+    {/* Filters */}
+    <Card className="mb-6 p-6 bg-white shadow-lg rounded-xl">
+      <div className="flex flex-col md:flex-row gap-4 md:items-center justify-between">
+        <div className="relative w-full md:w-1/3">
+          <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 h-4 w-4" />
+          <Input
+            placeholder="Search students..."
+            value={searchTerm}
+            onChange={(e) => setSearchTerm(e.target.value)}
+            className="pl-10 w-full"
+          />
+        </div>
+        <Select value={filterBranch} onValueChange={setFilterBranch} className="w-full md:w-1/4">
+          <SelectTrigger className="w-full">
+            <SelectValue placeholder="Filter by branch" />
+          </SelectTrigger>
+          <SelectContent>
+            <SelectItem value="all">All Branches</SelectItem>
+            {branches.map(branch => (
+              <SelectItem key={branch} value={branch}>{branch}</SelectItem>
+            ))}
+          </SelectContent>
+        </Select>
+      </div>
+    </Card>
+
+    {/* Student Cards */}
+    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      {filteredStudents.map((student) => (
+        <Card key={student.id} className="hover:shadow-2xl transition-shadow rounded-xl overflow-hidden">
+          <div className="p-6">
+            {/* Avatar & Name */}
+            <div className="flex items-center gap-4 mb-4">
+              <div className="w-16 h-16 rounded-full bg-gradient-to-r from-blue-500 to-purple-500 flex items-center justify-center text-white font-bold text-xl shadow-lg">
+                {student.name.split(' ').map(n => n[0]).join('')}
+              </div>
+              <div>
+                <h3 className="text-lg font-semibold text-gray-900">{student.name}</h3>
+                <Badge className={getStatusColor(student.status, student.placed)}>
+                  {student.placed ? "Placed" : student.status}
+                </Badge>
+              </div>
+            </div>
+
+            {/* Info Grid */}
+            <div className="grid grid-cols-2 gap-2 text-sm text-gray-500 mb-3">
+              <div><span className="font-medium">Roll No:</span> {student.rollNo}</div>
+              <div><span className="font-medium">Branch:</span> {student.branch}</div>
+              <div><span className="font-medium">Semester:</span> {student.semester}</div>
+              <div><span className="font-medium">GPA:</span> {student.gpa}</div>
+            </div>
+
+            {/* Contact & Applications */}
+            <div className="flex flex-col sm:flex-row gap-2 text-sm text-gray-500 mb-3">
+              <span>Applications: {student.applications}</span>
+              <span>•</span>
+              <span>{student.email}</span>
+            </div>
+
+            {/* Skills */}
+            <div className="flex flex-wrap gap-2">
+              {student.skills.slice(0, 3).map((skill, index) => (
+                <Badge key={index} variant="outline" className="text-xs">{skill}</Badge>
+              ))}
+              {student.skills.length > 3 && (
+                <Badge variant="outline" className="text-xs">+{student.skills.length - 3} more</Badge>
+              )}
+            </div>
+
+            {/* Actions */}
+            <div className="flex justify-end gap-2 mt-4">
+              <Button variant="outline" size="sm" onClick={() => handleViewStudent(student)}>
+                <Eye className="h-4 w-4 mr-1" /> View
+              </Button>
+              <Button variant="outline" size="sm" onClick={() => window.open(`mailto:${student.email}`)}>
+                <Mail className="h-4 w-4 mr-1" /> Email
+              </Button>
+            </div>
+          </div>
+        </Card>
+      ))}
+    </div>
+
+    {/* View Student Modal */}
+    <Dialog open={viewModalOpen} onOpenChange={setViewModalOpen}>
+      <DialogContent className="max-w-2xl p-6 bg-white rounded-xl shadow-xl">
+        {selectedStudent && (
+          <>
+            <DialogHeader>
+              <DialogTitle>{selectedStudent.name} - Details</DialogTitle>
+            </DialogHeader>
+
+            <div className="space-y-6">
+              {/* Avatar & Contact */}
+              <div className="flex items-center gap-4">
+                <div className="w-20 h-20 rounded-full bg-gradient-to-r from-blue-500 to-purple-500 flex items-center justify-center text-white text-2xl font-bold">
+                  {selectedStudent.name.split(' ').map(n => n[0]).join('')}
+                </div>
+                <div>
+                  <h3 className="text-xl font-semibold">{selectedStudent.name}</h3>
+                  <p className="text-gray-500">{selectedStudent.email}</p>
+                  <Badge className={getStatusColor(selectedStudent.status, selectedStudent.placed)}>
+                    {selectedStudent.placed ? "Placed" : selectedStudent.status}
+                  </Badge>
+                </div>
+              </div>
+
+              {/* Info Grid */}
+              <div className="grid grid-cols-2 gap-4 text-sm">
+                <div><span className="font-medium">Roll No:</span> {selectedStudent.rollNo}</div>
+                <div><span className="font-medium">Branch:</span> {selectedStudent.branch}</div>
+                <div><span className="font-medium">Semester:</span> {selectedStudent.semester}</div>
+                <div><span className="font-medium">GPA:</span> {selectedStudent.gpa}</div>
+                <div><span className="font-medium">Phone:</span> {selectedStudent.phone}</div>
+                <div><span className="font-medium">Applications:</span> {selectedStudent.applications}</div>
+              </div>
+
+              {/* Address */}
+              <div>
+                <h4 className="font-medium mb-1">Address</h4>
+                <p className="text-gray-500 text-sm">{selectedStudent.address}</p>
+              </div>
+
+              {/* Skills */}
+              <div>
+                <h4 className="font-medium mb-1">Skills</h4>
+                <div className="flex flex-wrap gap-2">
+                  {selectedStudent.skills.map((skill, idx) => (
+                    <Badge key={idx} variant="outline">{skill}</Badge>
+                  ))}
+                </div>
+              </div>
+
+              {/* Actions */}
+              <div className="flex justify-end gap-2 pt-4 border-t">
+                <Button variant="outline" onClick={() => window.open(`mailto:${selectedStudent.email}`)}>
+                  <Mail className="h-4 w-4 mr-2" /> Send Email
+                </Button>
+                <Button onClick={() => console.log("View applications for", selectedStudent.id)}>
+                  View Applications
+                </Button>
+              </div>
+            </div>
+          </>
+        )}
+      </DialogContent>
+    </Dialog>
+  </div>
+</div>
+
   );
 };
 

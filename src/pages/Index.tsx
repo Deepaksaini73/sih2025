@@ -172,64 +172,70 @@ const Index = () => {
         </div>
       </section>
 
-      {/* Platform Features Section */}
-      <section className="py-20">
-        <div className="container mx-auto px-4 lg:px-8">
-          <div className="text-center mb-16">
-            <h2 className="text-3xl lg:text-4xl font-bold mb-4">Comprehensive Placement Platform</h2>
-            <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
-              Connect students, companies, and administrators in one integrated platform for seamless internship and placement management.
-            </p>
-          </div>
+{/* Platform Features Section */}
+<section className="py-5 bg-gradient-to-b from-white to-gray-50">
+  <div className="container mx-auto px-4 lg:px-8">
+    {/* Heading */}
+    <div className="text-center mb-20 max-w-3xl mx-auto">
+      <h2 className="text-4xl lg:text-5xl font-extrabold tracking-tight text-gray-900 mb-6">
+        Comprehensive Placement Platform
+      </h2>
+      <p className="text-lg text-gray-600 leading-relaxed">
+        Empowering students, companies, and administrators with a seamless,
+        integrated platform for internships and placements.
+      </p>
+    </div>
 
-          <div className="grid md:grid-cols-3 gap-8">
-            {/* For Students */}
-            <Card className="p-8 text-center hover:shadow-lg transition-all duration-300 group">
-              <div className="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-6 group-hover:bg-blue-200 transition-colors">
-                <Users className="h-8 w-8 text-blue-600" />
-              </div>
-              <h3 className="text-xl font-semibold mb-4">For Students</h3>
-              <ul className="text-muted-foreground space-y-2 text-left">
-                <li className="flex items-center"><CheckCircle className="h-4 w-4 text-primary mr-2" />Apply to multiple jobs with one-click</li>
-                <li className="flex items-center"><CheckCircle className="h-4 w-4 text-primary mr-2" />Track application status in real-time</li>
-                <li className="flex items-center"><CheckCircle className="h-4 w-4 text-primary mr-2" />Schedule interviews seamlessly</li>
-                <li className="flex items-center"><CheckCircle className="h-4 w-4 text-primary mr-2" />Generate digital certificates</li>
-              </ul>
-            </Card>
-
-            {/* For Companies */}
-            <Card className="p-8 text-center hover:shadow-lg transition-all duration-300 group">
-              <div className="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-6 group-hover:bg-green-200 transition-colors">
-                <Briefcase className="h-8 w-8 text-green-600" />
-              </div>
-              <h3 className="text-xl font-semibold mb-4">For Companies</h3>
-              <ul className="text-muted-foreground space-y-2 text-left">
-                <li className="flex items-center"><CheckCircle className="h-4 w-4 text-primary mr-2" />Post job openings efficiently</li>
-                <li className="flex items-center"><CheckCircle className="h-4 w-4 text-primary mr-2" />Review qualified candidates</li>
-                <li className="flex items-center"><CheckCircle className="h-4 w-4 text-primary mr-2" />Manage recruitment pipeline</li>
-                <li className="flex items-center"><CheckCircle className="h-4 w-4 text-primary mr-2" />Access detailed analytics</li>
-              </ul>
-            </Card>
-
-            {/* For Administrators */}
-            <Card className="p-8 text-center hover:shadow-lg transition-all duration-300 group">
-              <div className="w-16 h-16 bg-purple-100 rounded-full flex items-center justify-center mx-auto mb-6 group-hover:bg-purple-200 transition-colors">
-                <Star className="h-8 w-8 text-purple-600" />
-              </div>
-              <h3 className="text-xl font-semibold mb-4">For Administrators</h3>
-              <ul className="text-muted-foreground space-y-2 text-left">
-                <li className="flex items-center"><CheckCircle className="h-4 w-4 text-primary mr-2" />Approve student registrations</li>
-                <li className="flex items-center"><CheckCircle className="h-4 w-4 text-primary mr-2" />Monitor placement activities</li>
-                <li className="flex items-center"><CheckCircle className="h-4 w-4 text-primary mr-2" />Generate comprehensive reports</li>
-                <li className="flex items-center"><CheckCircle className="h-4 w-4 text-primary mr-2" />Oversee quality control</li>
-              </ul>
-            </Card>
-          </div>
+    {/* Features Grid */}
+    <div className="grid md:grid-cols-3 gap-10">
+      {/* For Students */}
+      <Card className="p-10 text-center border border-gray-100 shadow-sm hover:shadow-xl transition-all duration-300 group rounded-2xl">
+        <div className="w-20 h-20 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-6 group-hover:bg-blue-200 transition-colors">
+          <Users className="h-10 w-10 text-blue-600" />
         </div>
-      </section>
+        <h3 className="text-2xl font-semibold mb-6 text-gray-900">For Students</h3>
+        <ul className="space-y-3 text-left text-gray-600">
+          <li className="flex items-center"><CheckCircle className="h-5 w-5 text-primary mr-2" /> Apply to jobs with one click</li>
+          <li className="flex items-center"><CheckCircle className="h-5 w-5 text-primary mr-2" /> Track applications in real time</li>
+          <li className="flex items-center"><CheckCircle className="h-5 w-5 text-primary mr-2" /> Seamless interview scheduling</li>
+          <li className="flex items-center"><CheckCircle className="h-5 w-5 text-primary mr-2" /> Generate digital certificates</li>
+        </ul>
+      </Card>
+
+      {/* For Companies */}
+      <Card className="p-10 text-center border border-gray-100 shadow-sm hover:shadow-xl transition-all duration-300 group rounded-2xl">
+        <div className="w-20 h-20 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-6 group-hover:bg-green-200 transition-colors">
+          <Briefcase className="h-10 w-10 text-green-600" />
+        </div>
+        <h3 className="text-2xl font-semibold mb-6 text-gray-900">For Companies</h3>
+        <ul className="space-y-3 text-left text-gray-600">
+          <li className="flex items-center"><CheckCircle className="h-5 w-5 text-primary mr-2" /> Post job openings easily</li>
+          <li className="flex items-center"><CheckCircle className="h-5 w-5 text-primary mr-2" /> Review top candidates</li>
+          <li className="flex items-center"><CheckCircle className="h-5 w-5 text-primary mr-2" /> Manage recruitment pipeline</li>
+          <li className="flex items-center"><CheckCircle className="h-5 w-5 text-primary mr-2" /> Access recruitment analytics</li>
+        </ul>
+      </Card>
+
+      {/* For Administrators */}
+      <Card className="p-10 text-center border border-gray-100 shadow-sm hover:shadow-xl transition-all duration-300 group rounded-2xl">
+        <div className="w-20 h-20 bg-purple-100 rounded-full flex items-center justify-center mx-auto mb-6 group-hover:bg-purple-200 transition-colors">
+          <Star className="h-10 w-10 text-purple-600" />
+        </div>
+        <h3 className="text-2xl font-semibold mb-6 text-gray-900">For Administrators</h3>
+        <ul className="space-y-3 text-left text-gray-600">
+          <li className="flex items-center"><CheckCircle className="h-5 w-5 text-primary mr-2" /> Approve student registrations</li>
+          <li className="flex items-center"><CheckCircle className="h-5 w-5 text-primary mr-2" /> Monitor placement activity</li>
+          <li className="flex items-center"><CheckCircle className="h-5 w-5 text-primary mr-2" /> Generate detailed reports</li>
+          <li className="flex items-center"><CheckCircle className="h-5 w-5 text-primary mr-2" /> Ensure quality control</li>
+        </ul>
+      </Card>
+    </div>
+  </div>
+</section>
+
 
       {/* Featured Jobs Section */}
-      <section className="py-20 bg-gray-50">
+      <section className="py-12 bg-gray-50">
         <div className="container mx-auto px-4 lg:px-8">
           <div className="text-center mb-12">
             <h2 className="text-3xl lg:text-4xl font-bold mb-4">Featured Jobs</h2>
@@ -262,49 +268,75 @@ const Index = () => {
         </div>
       </section>
 
-      {/* Testimonials Section */}
-      <section className="py-20">
-        <div className="container mx-auto px-4 lg:px-8">
-          <div className="text-center mb-12">
-            <h2 className="text-3xl lg:text-4xl font-bold mb-4">Testimonials</h2>
-            <h3 className="text-xl lg:text-2xl text-muted-foreground">What our clients are saying</h3>
-          </div>
+{/* Testimonials Section */}
+<section className="py-5 bg-gradient-to-b from-gray-50 to-white">
+  <div className="container mx-auto px-4 lg:px-8">
+    {/* Heading */}
+    <div className="text-center mb-16">
+      <h2 className="text-4xl lg:text-5xl font-extrabold tracking-tight text-gray-900 mb-4">
+        Testimonials
+      </h2>
+      <p className="text-lg text-gray-600">
+        What our clients are saying about us
+      </p>
+    </div>
 
-          <div className="grid lg:grid-cols-2 gap-12 items-center">
-            <div className="space-y-6">
-              <div className="relative">
-                <blockquote className="text-lg italic text-muted-foreground">
-                  "{testimonials[currentTestimonial].content}"
-                </blockquote>
-              </div>
-              
-              <div>
-                <p className="font-semibold">{testimonials[currentTestimonial].name}</p>
-                <p className="text-muted-foreground">{testimonials[currentTestimonial].role}</p>
-              </div>
-
-              <div className="flex space-x-4">
-                <Button variant="outline" size="icon" onClick={prevTestimonial}>
-                  <ChevronLeft className="h-4 w-4" />
-                </Button>
-                <Button variant="outline" size="icon" onClick={nextTestimonial}>
-                  <ChevronRight className="h-4 w-4" />
-                </Button>
-              </div>
-            </div>
-
-            <div className="relative">
-              <div className="bg-primary rounded-lg p-8">
-                <img 
-                  src={testimonials[currentTestimonial].avatar}
-                  alt={testimonials[currentTestimonial].name}
-                  className="w-full h-80 object-cover rounded-lg"
-                />
-              </div>
-            </div>
-          </div>
+    <div className="grid lg:grid-cols-2 gap-14 items-center">
+      {/* Testimonial Content */}
+      <div className="space-y-8">
+        <div className="relative">
+          <blockquote className="text-2xl font-medium text-gray-700 leading-relaxed italic">
+            “{testimonials[currentTestimonial].content}”
+          </blockquote>
+          <span className="absolute -left-6 top-0 text-6xl text-primary opacity-20">
+            ❝
+          </span>
         </div>
-      </section>
+
+        <div>
+          <p className="text-xl font-semibold text-gray-900">
+            {testimonials[currentTestimonial].name}
+          </p>
+          <p className="text-gray-500">
+            {testimonials[currentTestimonial].role}
+          </p>
+        </div>
+
+        {/* Controls */}
+        <div className="flex space-x-4">
+          <Button
+            variant="outline"
+            size="icon"
+            className="rounded-full hover:bg-primary hover:text-white transition-colors"
+            onClick={prevTestimonial}
+          >
+            <ChevronLeft className="h-5 w-5" />
+          </Button>
+          <Button
+            variant="outline"
+            size="icon"
+            className="rounded-full hover:bg-primary hover:text-white transition-colors"
+            onClick={nextTestimonial}
+          >
+            <ChevronRight className="h-5 w-5" />
+          </Button>
+        </div>
+      </div>
+
+      {/* Testimonial Image */}
+      <div className="relative">
+        <div className="overflow-hidden rounded-2xl shadow-xl group">
+          <img
+            src={testimonials[currentTestimonial].avatar}
+            alt={testimonials[currentTestimonial].name}
+            className="w-full h-96 object-cover transform group-hover:scale-105 transition-transform duration-500"
+          />
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
 
       {/* Trusted Companies Section */}
       <section className="py-20 bg-gray-50">

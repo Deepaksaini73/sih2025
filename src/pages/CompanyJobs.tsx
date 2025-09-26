@@ -53,188 +53,167 @@ const CompanyJobs = () => {
   };
 
   return (
-    <div className="min-h-screen bg-background">
-      <Navbar userRole="company" userName={userName} />
-      
-      <div className="container mx-auto px-4 py-8">
-        <div className="flex items-center justify-between mb-6">
-          <div className="flex items-center">
-            <Button variant="ghost" onClick={() => navigate("/company/dashboard")}>
-              <ArrowLeft className="h-4 w-4 mr-2" />
-              Back to Dashboard
-            </Button>
-          </div>
-          <Button onClick={() => navigate("/company/post-job")}>
-            <Plus className="h-4 w-4 mr-2" />
-            Post New Job
-          </Button>
-        </div>
+   <div className="min-h-screen bg-gray-50">
+  <Navbar userRole="company" userName={userName} />
 
-        <Card>
-          <CardHeader>
-            <CardTitle>My Job Postings</CardTitle>
-          </CardHeader>
-          <CardContent>
-            <div className="grid gap-4">
-              {companyJobs.map((job) => (
-                <div key={job.id} className="border rounded-lg p-6 hover:shadow-md transition-shadow">
-                  <div className="flex justify-between items-start">
-                    <div className="flex-1">
-                      <div className="flex items-center gap-3 mb-2">
-                        <h3 className="text-xl font-semibold">{job.title}</h3>
-                        <Badge className={getStatusColor(job.status)}>
-                          {job.status}
-                        </Badge>
-                      </div>
-                      
-                      <div className="flex items-center gap-4 text-muted-foreground mb-3">
-                        <div className="flex items-center gap-1">
-                          <MapPin className="h-4 w-4" />
-                          <span>{job.location}</span>
-                        </div>
-                        <div className="flex items-center gap-1">
-                          <Calendar className="h-4 w-4" />
-                          <span>Posted {job.postedDate}</span>
-                        </div>
-                        <div className="flex items-center gap-1">
-                          <Users className="h-4 w-4" />
-                          <span>{job.applications} applications</span>
-                        </div>
-                      </div>
-
-                      <div className="flex items-center gap-2 mb-3">
-                        <Badge variant="outline">{job.type}</Badge>
-                        <Badge variant="outline">{job.stipend}</Badge>
-                      </div>
-
-                      <p className="text-muted-foreground text-sm line-clamp-2">
-                        {job.description}
-                      </p>
-                    </div>
-
-                    <div className="flex items-center gap-2 ml-4">
-                      <Button variant="outline" size="sm" onClick={() => handleViewJob(job)}>
-                        <Eye className="h-4 w-4 mr-1" />
-                        View
-                      </Button>
-                      <Button variant="outline" size="sm" onClick={() => handleEditJob(job)}>
-                        <Edit className="h-4 w-4 mr-1" />
-                        Edit
-                      </Button>
-                    </div>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </CardContent>
-        </Card>
-
-        {/* View Job Modal */}
-        <Dialog open={viewModalOpen} onOpenChange={setViewModalOpen}>
-          <DialogContent className="max-w-2xl">
-            <DialogHeader>
-              <DialogTitle>Job Details</DialogTitle>
-            </DialogHeader>
-            {selectedJob && (
-              <div className="space-y-4">
-                <div>
-                  <h3 className="text-xl font-semibold">{selectedJob.title}</h3>
-                  <p className="text-muted-foreground">{selectedJob.company}</p>
-                </div>
-                
-                <div className="grid grid-cols-2 gap-4 text-sm">
-                  <div>
-                    <span className="font-medium">Location:</span> {selectedJob.location}
-                  </div>
-                  <div>
-                    <span className="font-medium">Type:</span> {selectedJob.type}
-                  </div>
-                  <div>
-                    <span className="font-medium">Stipend:</span> {selectedJob.stipend}
-                  </div>
-                  <div>
-                    <span className="font-medium">Applications:</span> {selectedJob.applications}
-                  </div>
-                </div>
-
-                <div>
-                  <h4 className="font-medium mb-2">Description</h4>
-                  <p className="text-sm text-muted-foreground">{selectedJob.description}</p>
-                </div>
-
-                <div>
-                  <h4 className="font-medium mb-2">Required Skills</h4>
-                  <div className="flex flex-wrap gap-2">
-                    {selectedJob.skills.map((skill: string, index: number) => (
-                      <Badge key={index} variant="outline">{skill}</Badge>
-                    ))}
-                  </div>
-                </div>
-              </div>
-            )}
-          </DialogContent>
-        </Dialog>
-
-        {/* Edit Job Modal */}
-        <Dialog open={editModalOpen} onOpenChange={setEditModalOpen}>
-          <DialogContent className="max-w-2xl">
-            <DialogHeader>
-              <DialogTitle>Edit Job</DialogTitle>
-            </DialogHeader>
-            {selectedJob && (
-              <div className="space-y-4">
-                <div>
-                  <Label htmlFor="edit-title">Job Title</Label>
-                  <Input
-                    id="edit-title"
-                    value={selectedJob.title}
-                    onChange={(e) => setSelectedJob({...selectedJob, title: e.target.value})}
-                  />
-                </div>
-                
-                <div className="grid grid-cols-2 gap-4">
-                  <div>
-                    <Label htmlFor="edit-location">Location</Label>
-                    <Input
-                      id="edit-location"
-                      value={selectedJob.location}
-                      onChange={(e) => setSelectedJob({...selectedJob, location: e.target.value})}
-                    />
-                  </div>
-                  <div>
-                    <Label htmlFor="edit-stipend">Stipend</Label>
-                    <Input
-                      id="edit-stipend"
-                      value={selectedJob.stipend}
-                      onChange={(e) => setSelectedJob({...selectedJob, stipend: e.target.value})}
-                    />
-                  </div>
-                </div>
-
-                <div>
-                  <Label htmlFor="edit-description">Description</Label>
-                  <Textarea
-                    id="edit-description"
-                    value={selectedJob.description}
-                    onChange={(e) => setSelectedJob({...selectedJob, description: e.target.value})}
-                    rows={4}
-                  />
-                </div>
-
-                <div className="flex justify-end gap-2">
-                  <Button variant="outline" onClick={() => setEditModalOpen(false)}>
-                    Cancel
-                  </Button>
-                  <Button onClick={handleSaveEdit}>
-                    Save Changes
-                  </Button>
-                </div>
-              </div>
-            )}
-          </DialogContent>
-        </Dialog>
-      </div>
+  <div className="container mx-auto px-4 py-10">
+    {/* Header */}
+    <div className="flex flex-col md:flex-row md:items-center justify-between mb-8 gap-4">
+      <Button variant="ghost" onClick={() => navigate("/company/dashboard")} className="flex items-center">
+        <ArrowLeft className="h-4 w-4 mr-2" /> Back to Dashboard
+      </Button>
+      <Button onClick={() => navigate("/company/post-job")} className="flex items-center bg-primary text-white hover:bg-primary/90">
+        <Plus className="h-4 w-4 mr-2" /> Post New Job
+      </Button>
     </div>
+
+    {/* Job Postings Card */}
+    <Card className="bg-white shadow-lg rounded-xl">
+      <CardHeader>
+        <CardTitle className="text-lg md:text-xl font-semibold">My Job Postings ({companyJobs.length})</CardTitle>
+      </CardHeader>
+
+      <CardContent className="grid gap-6">
+        {companyJobs.map((job) => (
+          <div key={job.id} className="flex flex-col md:flex-row justify-between border rounded-lg p-6 hover:shadow-md transition-shadow bg-white">
+            {/* Job Info */}
+            <div className="flex-1 mb-4 md:mb-0">
+              <div className="flex items-center gap-3 mb-2">
+                <h3 className="text-xl font-semibold text-gray-900">{job.title}</h3>
+                <Badge className={getStatusColor(job.status)}>{job.status}</Badge>
+              </div>
+
+              <div className="flex flex-wrap gap-4 text-gray-500 text-sm mb-3">
+                <div className="flex items-center gap-1">
+                  <MapPin className="h-4 w-4" /> {job.location}
+                </div>
+                <div className="flex items-center gap-1">
+                  <Calendar className="h-4 w-4" /> Posted {job.postedDate}
+                </div>
+                <div className="flex items-center gap-1">
+                  <Users className="h-4 w-4" /> {job.applications} applications
+                </div>
+              </div>
+
+              <div className="flex flex-wrap gap-2 mb-3">
+                <Badge variant="outline">{job.type}</Badge>
+                <Badge variant="outline">{job.stipend}</Badge>
+              </div>
+
+              <p className="text-gray-500 text-sm line-clamp-2">{job.description}</p>
+            </div>
+
+            {/* Action Buttons */}
+            <div className="flex gap-2 md:flex-col">
+              <Button variant="outline" size="sm" onClick={() => handleViewJob(job)}>
+                <Eye className="h-4 w-4 mr-1" /> View
+              </Button>
+              <Button variant="outline" size="sm" onClick={() => handleEditJob(job)}>
+                <Edit className="h-4 w-4 mr-1" /> Edit
+              </Button>
+            </div>
+          </div>
+        ))}
+      </CardContent>
+    </Card>
+
+    {/* View Job Modal */}
+    <Dialog open={viewModalOpen} onOpenChange={setViewModalOpen}>
+      <DialogContent className="max-w-2xl bg-white rounded-xl p-6 shadow-lg">
+        <DialogHeader>
+          <DialogTitle className="text-lg font-semibold">Job Details</DialogTitle>
+        </DialogHeader>
+
+        {selectedJob && (
+          <div className="space-y-4">
+            <div>
+              <h3 className="text-xl font-semibold text-gray-900">{selectedJob.title}</h3>
+              <p className="text-gray-500">{selectedJob.company}</p>
+            </div>
+
+            <div className="grid grid-cols-2 gap-4 text-sm text-gray-600">
+              <div><span className="font-medium">Location:</span> {selectedJob.location}</div>
+              <div><span className="font-medium">Type:</span> {selectedJob.type}</div>
+              <div><span className="font-medium">Stipend:</span> {selectedJob.stipend}</div>
+              <div><span className="font-medium">Applications:</span> {selectedJob.applications}</div>
+            </div>
+
+            <div>
+              <h4 className="font-medium mb-2">Description</h4>
+              <p className="text-sm text-gray-500">{selectedJob.description}</p>
+            </div>
+
+            <div>
+              <h4 className="font-medium mb-2">Required Skills</h4>
+              <div className="flex flex-wrap gap-2">
+                {selectedJob.skills.map((skill, idx) => (
+                  <Badge key={idx} variant="outline">{skill}</Badge>
+                ))}
+              </div>
+            </div>
+          </div>
+        )}
+      </DialogContent>
+    </Dialog>
+
+    {/* Edit Job Modal */}
+    <Dialog open={editModalOpen} onOpenChange={setEditModalOpen}>
+      <DialogContent className="max-w-2xl bg-white rounded-xl p-6 shadow-lg">
+        <DialogHeader>
+          <DialogTitle className="text-lg font-semibold">Edit Job</DialogTitle>
+        </DialogHeader>
+
+        {selectedJob && (
+          <div className="space-y-4">
+            <div>
+              <Label htmlFor="edit-title">Job Title</Label>
+              <Input
+                id="edit-title"
+                value={selectedJob.title}
+                onChange={(e) => setSelectedJob({ ...selectedJob, title: e.target.value })}
+              />
+            </div>
+
+            <div className="grid grid-cols-2 gap-4">
+              <div>
+                <Label htmlFor="edit-location">Location</Label>
+                <Input
+                  id="edit-location"
+                  value={selectedJob.location}
+                  onChange={(e) => setSelectedJob({ ...selectedJob, location: e.target.value })}
+                />
+              </div>
+              <div>
+                <Label htmlFor="edit-stipend">Stipend</Label>
+                <Input
+                  id="edit-stipend"
+                  value={selectedJob.stipend}
+                  onChange={(e) => setSelectedJob({ ...selectedJob, stipend: e.target.value })}
+                />
+              </div>
+            </div>
+
+            <div>
+              <Label htmlFor="edit-description">Description</Label>
+              <Textarea
+                id="edit-description"
+                value={selectedJob.description}
+                onChange={(e) => setSelectedJob({ ...selectedJob, description: e.target.value })}
+                rows={4}
+              />
+            </div>
+
+            <div className="flex justify-end gap-2 pt-2">
+              <Button variant="outline" onClick={() => setEditModalOpen(false)}>Cancel</Button>
+              <Button onClick={handleSaveEdit}>Save Changes</Button>
+            </div>
+          </div>
+        )}
+      </DialogContent>
+    </Dialog>
+  </div>
+</div>
+
   );
 };
 

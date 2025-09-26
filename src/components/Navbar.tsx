@@ -55,12 +55,12 @@ const Navbar = ({ userRole, userName }: NavbarProps) => {
         ];
       default:
         return [
-          { label: "Home", path: "/", icon: Home },
-          { label: "Categories", path: "/categories", icon: Briefcase },
-          { label: "Find Jobs", path: "/jobs", icon: FileText },
-          { label: "Post Jobs", path: "/post-jobs", icon: Briefcase },
-          { label: "Apply", path: "/apply", icon: User },
-          { label: "About", path: "/about", icon: Award },
+          // { label: "Home", path: "/", icon: Home },
+          // { label: "Categories", path: "/categories", icon: Briefcase },
+          // { label: "Find Jobs", path: "/jobs", icon: FileText },
+          // { label: "Post Jobs", path: "/post-jobs", icon: Briefcase },
+          // { label: "Apply", path: "/apply", icon: User },
+          // { label: "About", path: "/about", icon: Award },
         ];
     }
   };

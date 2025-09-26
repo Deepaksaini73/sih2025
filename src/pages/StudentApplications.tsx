@@ -25,13 +25,12 @@ const StudentApplications = () => {
 
   const getStatusColor = (status: string) => {
     switch (status) {
-      case "Applied": return "bg-blue-100 text-blue-800 hover:bg-blue-200";
-      case "Shortlisted": return "bg-yellow-100 text-yellow-800 hover:bg-yellow-200";
-      case "Interview": return "bg-purple-100 text-purple-800 hover:bg-purple-200";
-      case "Offer": return "bg-green-100 text-green-800 hover:bg-green-200";
-      case "Placed": return "bg-green-100 text-green-800 hover:bg-green-200";
-      case "Rejected": return "bg-red-100 text-red-800 hover:bg-red-200";
-      default: return "bg-gray-100 text-gray-800 hover:bg-gray-200";
+      case "Applied": return "bg-blue-100 text-blue-800";
+      case "Shortlisted": return "bg-yellow-100 text-yellow-800";
+      case "Interview": return "bg-purple-100 text-purple-800";
+      case "Offer": case "Placed": return "bg-green-100 text-green-800";
+      case "Rejected": return "bg-red-100 text-red-800";
+      default: return "bg-gray-100 text-gray-800";
     }
   };
 
@@ -63,159 +62,150 @@ const StudentApplications = () => {
   };
 
   return (
-    <div className="min-h-screen bg-background">
+    <div className="min-h-screen bg-gray-50">
       <Navbar userRole="student" userName={userName} />
-      
+
       <div className="container mx-auto px-4 py-8">
         {/* Header */}
-        <div className="mb-8">
-          <h1 className="text-3xl font-bold mb-2">My Applications</h1>
-          <p className="text-muted-foreground">Track your job application progress</p>
+        <div className="mb-8 text-center md:text-left">
+          <h1 className="text-3xl lg:text-4xl font-bold mb-2">My Applications</h1>
+          <p className="text-muted-foreground text-sm lg:text-base">
+            Track your job application progress
+          </p>
         </div>
 
         {/* Stats Cards */}
         <div className="grid md:grid-cols-6 gap-4 mb-8">
-          <Card className={`cursor-pointer transition-all hover:shadow-md ${filterStatus === "all" ? "ring-2 ring-primary" : ""}`}
-                onClick={() => setFilterStatus("all")}>
-            <CardContent className="p-4 text-center">
-              <p className="text-2xl font-bold text-primary">{statusCounts.all}</p>
-              <p className="text-sm text-muted-foreground">Total</p>
-            </CardContent>
-          </Card>
-          <Card className={`cursor-pointer transition-all hover:shadow-md ${filterStatus === "applied" ? "ring-2 ring-primary" : ""}`}
-                onClick={() => setFilterStatus("applied")}>
-            <CardContent className="p-4 text-center">
-              <p className="text-2xl font-bold text-blue-600">{statusCounts.applied}</p>
-              <p className="text-sm text-muted-foreground">Applied</p>
-            </CardContent>
-          </Card>
-          <Card className={`cursor-pointer transition-all hover:shadow-md ${filterStatus === "shortlisted" ? "ring-2 ring-primary" : ""}`}
-                onClick={() => setFilterStatus("shortlisted")}>
-            <CardContent className="p-4 text-center">
-              <p className="text-2xl font-bold text-yellow-600">{statusCounts.shortlisted}</p>
-              <p className="text-sm text-muted-foreground">Shortlisted</p>
-            </CardContent>
-          </Card>
-          <Card className={`cursor-pointer transition-all hover:shadow-md ${filterStatus === "interview" ? "ring-2 ring-primary" : ""}`}
-                onClick={() => setFilterStatus("interview")}>
-            <CardContent className="p-4 text-center">
-              <p className="text-2xl font-bold text-purple-600">{statusCounts.interview}</p>
-              <p className="text-sm text-muted-foreground">Interview</p>
-            </CardContent>
-          </Card>
-          <Card className={`cursor-pointer transition-all hover:shadow-md ${filterStatus === "offer" ? "ring-2 ring-primary" : ""}`}
-                onClick={() => setFilterStatus("offer")}>
-            <CardContent className="p-4 text-center">
-              <p className="text-2xl font-bold text-green-600">{statusCounts.offer}</p>
-              <p className="text-sm text-muted-foreground">Offers</p>
-            </CardContent>
-          </Card>
-          <Card className={`cursor-pointer transition-all hover:shadow-md ${filterStatus === "rejected" ? "ring-2 ring-primary" : ""}`}
-                onClick={() => setFilterStatus("rejected")}>
-            <CardContent className="p-4 text-center">
-              <p className="text-2xl font-bold text-red-600">{statusCounts.rejected}</p>
-              <p className="text-sm text-muted-foreground">Rejected</p>
-            </CardContent>
-          </Card>
+          {Object.entries(statusCounts).map(([key, value]) => {
+            const colorClasses = {
+              all: "text-primary",
+              applied: "text-blue-600",
+              shortlisted: "text-yellow-600",
+              interview: "text-purple-600",
+              offer: "text-green-600",
+              rejected: "text-red-600"
+            };
+            return (
+              <Card
+                key={key}
+                className={`cursor-pointer transition-all hover:shadow-lg rounded-lg border border-gray-200 ${
+                  filterStatus === key ? "ring-2 ring-primary" : ""
+                }`}
+                onClick={() => setFilterStatus(key)}
+              >
+                <CardContent className="p-5 text-center">
+                  <p className={`text-2xl font-bold ${colorClasses[key]}`}>{value}</p>
+                  <p className="text-sm text-muted-foreground capitalize">{key}</p>
+                </CardContent>
+              </Card>
+            );
+          })}
         </div>
 
         {/* Search and Filter */}
-        <Card className="mb-8">
-          <CardContent className="p-6">
-            <div className="flex flex-col sm:flex-row gap-4">
-              <div className="flex-1 relative">
-                <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-                <Input
-                  placeholder="Search by job title or company..."
-                  value={searchTerm}
-                  onChange={(e) => setSearchTerm(e.target.value)}
-                  className="pl-10"
-                />
-              </div>
-              <Button variant="outline" className="whitespace-nowrap">
-                <Filter className="h-4 w-4 mr-2" />
-                More Filters
-              </Button>
+        <Card className="mb-8 hover:shadow-md transition-shadow rounded-lg border border-gray-200">
+          <CardContent className="p-6 flex flex-col sm:flex-row gap-4 items-center">
+            <div className="flex-1 relative w-full sm:w-auto">
+              <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+              <Input
+                placeholder="Search by job title or company..."
+                value={searchTerm}
+                onChange={(e) => setSearchTerm(e.target.value)}
+                className="pl-10 w-full"
+              />
             </div>
+            <Button variant="outline" className="whitespace-nowrap">
+              <Filter className="h-4 w-4 mr-2" />
+              More Filters
+            </Button>
           </CardContent>
         </Card>
 
         {/* Applications List */}
         <div className="space-y-4">
           {filteredApplications.map((application) => (
-            <Card key={application.id} className="hover:shadow-lg transition-all duration-200 group">
-              <CardContent className="p-6">
-                <div className="flex items-center justify-between">
-                  <div className="flex-1">
-                    <div className="flex items-start justify-between mb-4">
-                      <div>
-                        <h3 className="text-lg font-semibold group-hover:text-primary transition-colors">
-                          {application.jobTitle}
-                        </h3>
-                        <p className="text-muted-foreground">{application.company}</p>
-                      </div>
-                      <Badge className={`${getStatusColor(application.status)} transition-colors`}>
-                        {getStatusIcon(application.status)}
-                        <span className="ml-1">{application.status}</span>
-                      </Badge>
+            <Card
+              key={application.id}
+              className="hover:shadow-xl transition-all duration-300 rounded-lg border border-gray-200 bg-white"
+            >
+              <CardContent className="p-6 flex flex-col md:flex-row justify-between">
+                <div className="flex-1">
+                  <div className="flex items-start justify-between mb-4">
+                    <div>
+                      <h3 className="text-lg font-semibold group-hover:text-primary transition-colors">
+                        {application.jobTitle}
+                      </h3>
+                      <p className="text-muted-foreground">{application.company}</p>
                     </div>
-                    
-                    <div className="flex flex-col sm:flex-row sm:items-center gap-4 text-sm text-muted-foreground">
-                      <div className="flex items-center">
-                        <Calendar className="h-4 w-4 mr-1" />
-                        Applied on {application.appliedDate}
-                      </div>
-                      {application.interviewDate && (
-                        <div className="flex items-center">
-                          <Clock className="h-4 w-4 mr-1" />
-                          Interview: {application.interviewDate}
-                        </div>
-                      )}
-                      {application.feedback && (
-                        <div className="flex items-center">
-                          <CheckCircle className="h-4 w-4 mr-1" />
-                          Feedback available
-                        </div>
-                      )}
-                    </div>
-
-                    {application.feedback && (
-                      <div className="mt-4 p-3 bg-muted rounded-lg">
-                        <p className="text-sm"><strong>Feedback:</strong> {application.feedback}</p>
-                      </div>
-                    )}
-                  </div>
-
-                  <div className="ml-6 flex flex-col gap-2">
-                    <Button 
-                      variant="outline" 
-                      size="sm"
-                      onClick={() => navigate(`/jobs/${application.jobId}`)}
-                      className="whitespace-nowrap"
+                    <Badge
+                      className={`flex items-center gap-1 px-2 py-1 text-xs rounded ${getStatusColor(
+                        application.status
+                      )}`}
                     >
-                      <Eye className="h-4 w-4 mr-2" />
-                      View Job
-                    </Button>
-                    {application.status === "Interview" && (
-                      <Button size="sm" className="whitespace-nowrap">
-                        Join Interview
-                      </Button>
+                      {getStatusIcon(application.status)}
+                      <span>{application.status}</span>
+                    </Badge>
+                  </div>
+
+                  <div className="flex flex-col sm:flex-row sm:items-center gap-4 text-sm text-muted-foreground">
+                    <div className="flex items-center">
+                      <Calendar className="h-4 w-4 mr-1" />
+                      Applied on {application.appliedDate}
+                    </div>
+                    {application.interviewDate && (
+                      <div className="flex items-center">
+                        <Clock className="h-4 w-4 mr-1" />
+                        Interview: {application.interviewDate}
+                      </div>
+                    )}
+                    {application.feedback && (
+                      <div className="flex items-center">
+                        <CheckCircle className="h-4 w-4 mr-1" />
+                        Feedback available
+                      </div>
                     )}
                   </div>
+
+                  {application.feedback && (
+                    <div className="mt-4 p-3 bg-gray-50 rounded-lg border border-gray-200">
+                      <p className="text-sm"><strong>Feedback:</strong> {application.feedback}</p>
+                    </div>
+                  )}
+                </div>
+
+                <div className="mt-4 md:mt-0 ml-0 md:ml-6 flex flex-col gap-2">
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    onClick={() => navigate(`/jobs/${application.jobId}`)}
+                    className="whitespace-nowrap"
+                  >
+                    <Eye className="h-4 w-4 mr-2" />
+                    View Job
+                  </Button>
+                  {application.status === "Interview" && (
+                    <Button size="sm" className="whitespace-nowrap">
+                      Join Interview
+                    </Button>
+                  )}
                 </div>
               </CardContent>
             </Card>
           ))}
         </div>
 
+        {/* Empty State */}
         {filteredApplications.length === 0 && (
-          <Card>
+          <Card className="mt-6 rounded-lg border border-gray-200 hover:shadow-lg transition-all duration-300 bg-white">
             <CardContent className="p-12 text-center">
               <div className="text-muted-foreground">
-                <AlertCircle className="h-12 w-12 mx-auto mb-4" />
+                <AlertCircle className="h-12 w-12 mx-auto mb-4 text-red-500" />
                 <h3 className="text-lg font-semibold mb-2">No applications found</h3>
                 <p>Try adjusting your search or filter criteria.</p>
-                <Button className="mt-4" onClick={() => navigate("/jobs")}>
+                <Button
+                  className="mt-4 bg-primary text-white hover:bg-primary/90 transition"
+                  onClick={() => navigate("/jobs")}
+                >
                   Browse Jobs
                 </Button>
               </div>
